@@ -1,8 +1,7 @@
 ---
 // Política de privacidad del formulario de contacto y de la consulta. Enlazada desde el consentimiento de
-// /acerca#contacto. Fuente para revisión: ~/Code/auditorias/felipe-silva-privacidad.md (mismo texto). Lo que está
-// entre corchetes falta confirmarlo: NO publicar mientras quede alguno. La vigencia se calcula sola al publicar
-// (src/config/vigencia.ts).
+// /acerca#contacto. Fuente para revisión: ~/Code/auditorias/felipe-silva-privacidad.md (mismo texto). Se publica
+// solo con la aprobación de Felipe del texto final. La vigencia se calcula sola al publicar (src/config/vigencia.ts).
 import Base from '../layouts/Base.astro';
 import { fechaLarga, fechaVigencia } from '../config/vigencia';
 
@@ -66,7 +65,7 @@ const VIGENCIA = fechaLarga(fechaVigencia('src/pages/privacidad.astro'));
         <li><strong>Alojamiento del sitio</strong> (publicar las páginas): GitHub, Estados Unidos.</li>
         <li><strong>Seguridad y red</strong> (proteger el sitio, filtrar envíos automáticos y estadísticas de visitas): Cloudflare, Estados Unidos y otros países.</li>
         <li><strong>Estadísticas y redes</strong> (medir visitas desde redes sociales): Metricool, Unión Europea.</li>
-        <li><strong>Alojamiento de datos y servidores</strong> (guardar los datos de tu consulta, con los mensajes cifrados): [región].</li>
+        <li><strong>Alojamiento de datos y servidores</strong> (guardar los datos de tu consulta, con los mensajes cifrados): Hetzner (servidor) y Supabase (base de datos), en Virginia, Estados Unidos.</li>
         <li><strong>Inteligencia artificial</strong> (ayudar a ordenar y responder las consultas, siempre bajo revisión del abogado): Anthropic, Estados Unidos.</li>
         <li><strong>Correo, calendario y videollamada</strong> (confirmaciones, recordatorios y la videollamada): Google, Estados Unidos.</li>
         <li><strong>Pagos</strong> (procesar el pago de la asesoría): Flow, Chile.</li>
