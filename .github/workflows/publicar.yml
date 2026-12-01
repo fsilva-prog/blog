@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Historia completa: la vigencia de /privacidad es el día del commit de main que la cambió
+          # (src/config/vigencia.ts). Con un checkout superficial el build falla a propósito.
+          fetch-depth: 0
       - uses: withastro/action@v3
   publicar:
     needs: construir

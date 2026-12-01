@@ -1,11 +1,13 @@
 ---
 // Política de privacidad del formulario de contacto y de la consulta. Enlazada desde el consentimiento de
 // /acerca#contacto. Fuente para revisión: ~/Code/auditorias/felipe-silva-privacidad.md (mismo texto). Lo que está
-// entre corchetes falta confirmarlo: NO publicar mientras quede alguno.
+// entre corchetes falta confirmarlo: NO publicar mientras quede alguno. La vigencia se calcula sola al publicar
+// (src/config/vigencia.ts).
 import Base from '../layouts/Base.astro';
+import { fechaLarga, fechaVigencia } from '../config/vigencia';
 
 const CORREO = 'fsilva@simplificalo.cl';
-const VIGENCIA = '[fecha de publicación]';
+const VIGENCIA = fechaLarga(fechaVigencia('src/pages/privacidad.astro'));
 ---
 
 <Base title="Política de privacidad" description="Cómo se tratan los datos que entregas en este sitio." seccion="seccion-papel">
@@ -20,7 +22,7 @@ const VIGENCIA = '[fecha de publicación]';
       <h2>Quién es responsable de tus datos</h2>
       <p>
         El responsable es Sociedad de Profesionales Simplificalo Limitada, RUT 78.219.745-2, con domicilio
-        en [domicilio], Puerto Montt. Las consultas las atiende el abogado Felipe Silva Landeros. Para
+        en Italia 1984, Puerto Montt. Las consultas las atiende el abogado Felipe Silva Landeros. Para
         cualquier tema de privacidad, escribe a <a href={`mailto:${CORREO}`}>{CORREO}</a>.
       </p>
 
