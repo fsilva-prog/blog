@@ -1,0 +1,72 @@
+---
+// Aviso temporal en lo alto de la portada: lleva a quien llega desde las redes
+// directo al modelo de carta de condonación y a la guía de la Ley 21.850.
+// Se retira cuando baje el interés.
+---
+<aside class="aviso" aria-label="Modelo de carta gratis">
+  <div class="wrap aviso-interior">
+    <div class="aviso-texto">
+      <p class="aviso-etiqueta">Ley 21.850 · Condonación municipal</p>
+      <p class="aviso-titulo">¿Debes patentes, permisos de circulación o aseo?</p>
+      <p class="aviso-bajada">
+        Descarga gratis el modelo de carta para pedir en tu municipalidad que te perdonen
+        los intereses y las multas de 2023 a 2025. Tienes hasta el 30 de noviembre de 2027.
+      </p>
+    </div>
+    <div class="aviso-acciones">
+      <a class="aviso-boton" href="/derecho/modelo-condonacion-municipal/">Descargar el modelo gratis</a>
+      <a class="aviso-enlace" href="/derecho/ley-21850-guia-pymes/">Leer la guía de la ley →</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .aviso {
+    background: #7d2a2a;
+    color: #fff;
+    padding: 1.4rem 0;
+  }
+  .aviso-interior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .aviso-texto { flex: 1 1 28rem; }
+  .aviso-etiqueta {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 0.3rem;
+    opacity: 0.85;
+  }
+  .aviso-titulo {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.15;
+    margin: 0 0 0.4rem;
+  }
+  .aviso-bajada { margin: 0; font-size: 1rem; line-height: 1.5; }
+  .aviso-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .aviso-boton {
+    background: #fff;
+    color: #7d2a2a;
+    font-family: var(--sans);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 4px;
+  }
+  .aviso-enlace {
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+  }
+</style>

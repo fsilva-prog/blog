@@ -2,6 +2,7 @@
 // Portada. Dos mundos en diálogo: primero el derecho, sobre papel; luego,
 // tras un umbral que oscurece, los dos ensayos con su propia noche y su arcilla.
 import Base from '../layouts/Base.astro';
+import AvisoDestacado from '../components/portada/AvisoDestacado.astro';
 import Presentacion from '../components/portada/Presentacion.astro';
 import CapituloDerecho from '../components/portada/CapituloDerecho.astro';
 import EnsayoBanda from '../components/portada/EnsayoBanda.astro';
@@ -20,6 +21,7 @@ const escritura = await entregasEscritura();
 ---
 
 <Base seccion="seccion-inicio" completo>
+  <AvisoDestacado />
   <Presentacion />
   <CapituloDerecho articulos={derecho} catedra={catedra} />
 
