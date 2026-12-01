@@ -1,0 +1,74 @@
+---
+// Página de consulta pagada. No está en el menú: se enlaza desde Acerca y desde
+// el final de los artículos, para quien ya leyó y quiere que vea su caso.
+import Base from '../layouts/Base.astro';
+
+// Enlace al calendario con pago. Mientras no exista, el botón lleva al formulario.
+const AGENDA_URL = '';
+const agendar = AGENDA_URL || '/acerca/#contacto';
+---
+
+<Base title="Consulta" description="Una videollamada para revisar tu caso y salir con un camino claro." seccion="seccion-papel">
+  <article class="articulo">
+    <header class="articulo-head">
+      <p class="etiqueta">Consulta</p>
+      <h1>¿Necesitas que alguien mire tu caso?</h1>
+    </header>
+
+    <div class="prosa">
+      <p>
+        Las guías y los modelos que publico sirven para la mayoría de las situaciones,
+        pero cada caso tiene sus detalles: una deuda que viene de varios años, una
+        sociedad con socios que no se ponen de acuerdo, una donación donde hay más de
+        un hijo. Para eso existe esta consulta, una conversación por videollamada donde
+        revisamos tu situación concreta y sales sabiendo qué hacer y en qué orden.
+      </p>
+
+      <h2>En qué te puedo ayudar</h2>
+      <p>
+        Trabajo sobre todo con deudas municipales y la condonación de la Ley 21.850,
+        donaciones a los hijos y planificación de la herencia, impuestos de pymes y
+        personas naturales, constitución y modificación de sociedades, y contratos del
+        día a día de una empresa. Si tu tema es otro, escríbeme igual y te digo con
+        franqueza si soy la persona indicada.
+      </p>
+
+      <h2>Cómo funciona</h2>
+      <p>
+        La consulta dura 45 minutos, es por videollamada y puedes tomarla desde
+        cualquier parte de Chile. Su valor es de 1 UF, que pagas al agendar. Si después
+        decides encargarme el trabajo completo, lo que pagaste por la consulta se
+        descuenta de los honorarios.
+      </p>
+      <p>
+        Para aprovechar el tiempo, ten a mano los documentos de tu caso: el detalle de
+        la deuda que aparece en tu municipalidad, la escritura de tu sociedad o lo que
+        corresponda a tu tema.
+      </p>
+
+      <p class="consulta-accion">
+        <a class="consulta-boton" href={agendar}>{AGENDA_URL ? 'Agendar mi consulta' : 'Escríbeme para agendar'}</a>
+      </p>
+
+      <p class="consulta-nota">
+        Las guías y el modelo de carta siguen siendo gratis. La consulta es para quien
+        necesita que alguien revise su caso en particular.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .consulta-accion { margin: 2.2rem 0 1.4rem; }
+  .consulta-boton {
+    display: inline-block;
+    background: var(--tinta);
+    color: var(--papel);
+    font-family: var(--sans);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 4px;
+  }
+  .consulta-nota { font-size: 0.95rem; color: var(--tinta-suave); }
+</style>
