@@ -1,11 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import {
+  AYUDA_MENSAJE,
   CONSENTIMIENTO_TEXTO,
   CONSENTIMIENTO_VERSION,
   RECEPCION_CONTACTO_URL,
   TURNSTILE_SITEKEY,
 } from '../config/recepcion';
+
+// El texto aprobado termina en «Política de privacidad.»: esas palabras van enlazadas a /privacidad.
+const ENLACE = 'Política de privacidad';
+const [antesDelEnlace, despuesDelEnlace] = CONSENTIMIENTO_TEXTO.split(ENLACE);
 ---
 
 <Base title="Acerca" description="Quién escribe y por qué." seccion="seccion-papel">
@@ -54,10 +59,18 @@ import {
         <label for="c-telefono">Teléfono (opcional)</label>
         <input id="c-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" />
         <label for="c-mensaje">Mensaje</label>
-        <textarea id="c-mensaje" name="mensaje" rows="6" required maxlength="2000"></textarea>
+        <textarea
+          id="c-mensaje"
+          name="mensaje"
+          rows="6"
+          required
+          maxlength="2000"
+          aria-describedby="c-mensaje-ayuda"
+        ></textarea>
+        <p class="contacto-ayuda" id="c-mensaje-ayuda">{AYUDA_MENSAJE}</p>
         <label class="contacto-consentimiento">
           <input type="checkbox" name="consentimiento" required />
-          <span>{CONSENTIMIENTO_TEXTO}</span>
+          <span>{antesDelEnlace}<a href="/privacidad/">{ENLACE}</a>{despuesDelEnlace}</span>
         </label>
         <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>
         <button type="submit">Enviar mensaje</button>

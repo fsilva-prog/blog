@@ -10,8 +10,17 @@ export const RECEPCION_CONTACTO_URL = 'https://consulta.felipesilvalanderos.cl/r
 export const TURNSTILE_SITEKEY = '1x00000000000000000000AA';
 
 export const CONSENTIMIENTO_VERSION = 'contacto-blog-v1';
+// Aprobado por Felipe el 01-12-2026. «Política de privacidad» se enlaza a /privacidad en el formulario.
 export const CONSENTIMIENTO_TEXTO =
-  'Autorizo a Felipe Silva Landeros, abogado, a tratar los datos que entrego en este formulario (nombre, correo, ' +
-  'teléfono y mensaje) solo para responder mi consulta y, si lo pido, agendar una asesoría. Mis datos no se ' +
-  'comparten con terceros y se tratan bajo secreto profesional, conforme a la Ley 21.719. Puedo pedir acceso, ' +
-  'rectificación o supresión escribiendo a fsilva@simplificalo.cl.';
+  'Autorizo a Sociedad de Profesionales Simplificalo Ltda., a través del abogado Felipe Silva Landeros, a tratar los ' +
+  'datos que entrego en este formulario (nombre, correo, teléfono y mensaje) para responder mi consulta y, si lo pido, ' +
+  'agendar una asesoría. Los datos se tratan bajo secreto profesional y no se venden ni se ceden. Para operar se apoyan ' +
+  'en proveedores tecnológicos que actúan por encargo, algunos ubicados fuera de Chile, entre ellos servicios de ' +
+  'alojamiento, de seguridad y de inteligencia artificial que ayudan a ordenar y responder las consultas. Se conservan ' +
+  'mientras dure la atención y hasta 12 meses después de mi último contacto. Puedo pedir acceso, rectificación, ' +
+  'supresión u oposición escribiendo a fsilva@simplificalo.cl, conforme a la Ley 21.719. Declaro ser mayor de 18 años. ' +
+  'Más información en la Política de privacidad.';
+
+/** Ayuda bajo el campo del mensaje (aprobada por Felipe). */
+export const AYUDA_MENSAJE =
+  'Cuéntame tu caso en pocas líneas. No incluyas datos de salud ni información de otras personas que no sea necesaria';

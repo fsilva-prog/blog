@@ -1,0 +1,117 @@
+---
+// Política de privacidad del formulario de contacto y de la consulta. Enlazada desde el consentimiento de
+// /acerca#contacto. Fuente para revisión: ~/Code/auditorias/felipe-silva-privacidad.md (mismo texto). Lo que está
+// entre corchetes falta confirmarlo: NO publicar mientras quede alguno.
+import Base from '../layouts/Base.astro';
+
+const CORREO = 'fsilva@simplificalo.cl';
+const VIGENCIA = '[fecha de publicación]';
+---
+
+<Base title="Política de privacidad" description="Cómo se tratan los datos que entregas en este sitio." seccion="seccion-papel">
+  <article class="articulo">
+    <header class="articulo-head">
+      <p class="etiqueta">Privacidad</p>
+      <h1>Política de privacidad</h1>
+      <p class="privacidad-vigencia">Vigente desde el {VIGENCIA}.</p>
+    </header>
+
+    <div class="prosa">
+      <h2>Quién es responsable de tus datos</h2>
+      <p>
+        El responsable es Sociedad de Profesionales Simplificalo Limitada, RUT 78.219.745-2, con domicilio
+        en [domicilio], Puerto Montt. Las consultas las atiende el abogado Felipe Silva Landeros. Para
+        cualquier tema de privacidad, escribe a <a href={`mailto:${CORREO}`}>{CORREO}</a>.
+      </p>
+
+      <h2>Para qué usamos tus datos</h2>
+      <ol>
+        <li><strong>Responder tu consulta</strong> cuando nos escribes por el formulario de contacto.</li>
+        <li><strong>Agendar y realizar una asesoría</strong> si la pides: la videollamada, el recordatorio y la ficha de tu caso.</li>
+        <li><strong>Cobrar y emitir la factura</strong> de la asesoría que pagues.</li>
+        <li><strong>Proteger el sitio</strong> contra envíos automáticos y abusos.</li>
+        <li><strong>Saber cuántas personas visitan el sitio</strong> y qué páginas leen, con estadísticas agregadas, sin identificarte.</li>
+      </ol>
+      <p>No vendemos ni cedemos tus datos, y no los usamos para fines distintos de estos.</p>
+
+      <h2>Con qué base legal (Ley 21.719)</h2>
+      <ul>
+        <li><strong>Tu consentimiento</strong>, para responder tu consulta y agendar la asesoría. Lo das al enviar el formulario y puedes retirarlo cuando quieras.</li>
+        <li><strong>La ejecución del contrato</strong>, para la asesoría que contratas y pagas.</li>
+        <li><strong>El cumplimiento de obligaciones legales</strong>, para emitir y conservar las facturas, como exige la ley tributaria.</li>
+        <li><strong>El interés legítimo</strong> en mantener el sitio seguro.</li>
+      </ul>
+
+      <h2>Qué datos tratamos</h2>
+      <ul>
+        <li><strong>Identificación y contacto:</strong> nombre, correo y teléfono, cuando escribes o agendas.</li>
+        <li><strong>Tu consulta:</strong> lo que nos cuentas en el mensaje y en la asesoría. Los mensajes se guardan cifrados.</li>
+        <li><strong>Cobro y facturación:</strong> nombre, RUT, correo, servicio y monto, solo si agendas y pagas.</li>
+        <li><strong>Técnicos:</strong> parte de tu dirección IP (no completa), el navegador y la hora del envío, cuando envías un formulario.</li>
+        <li><strong>Navegación:</strong> estadísticas agregadas de visitas.</li>
+      </ul>
+      <p>
+        No pedimos datos de salud ni de otras personas. Si los incluyes, trataremos solo lo necesario para
+        atender tu consulta.
+      </p>
+
+      <h2>Quiénes nos ayudan y dónde están</h2>
+      <p>
+        Para operar nos apoyamos en proveedores tecnológicos que tratan tus datos solo por nuestro encargo y
+        según nuestras instrucciones. Algunos están fuera de Chile:
+      </p>
+      <ul>
+        <li><strong>Alojamiento del sitio</strong> (publicar las páginas): GitHub, Estados Unidos.</li>
+        <li><strong>Seguridad y red</strong> (proteger el sitio, filtrar envíos automáticos y estadísticas de visitas): Cloudflare, Estados Unidos y otros países.</li>
+        <li><strong>Estadísticas y redes</strong> (medir visitas desde redes sociales): Metricool, Unión Europea.</li>
+        <li><strong>Alojamiento de datos y servidores</strong> (guardar los datos de tu consulta, con los mensajes cifrados): [región].</li>
+        <li><strong>Inteligencia artificial</strong> (ayudar a ordenar y responder las consultas, siempre bajo revisión del abogado): Anthropic, Estados Unidos.</li>
+        <li><strong>Correo, calendario y videollamada</strong> (confirmaciones, recordatorios y la videollamada): Google, Estados Unidos.</li>
+        <li><strong>Pagos</strong> (procesar el pago de la asesoría): Flow, Chile.</li>
+      </ul>
+      <p>
+        Cuando los datos se tratan fuera de Chile, lo hacemos con proveedores que ofrecen garantías adecuadas
+        de protección.
+      </p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>
+        Los datos de tu consulta y de contacto se conservan mientras dure la atención y hasta 12 meses después
+        de tu último contacto. Vencido ese plazo, se eliminan automáticamente. Los datos de facturación (nombre,
+        RUT, servicio y monto, nunca el contenido de tu consulta) se conservan por el plazo que exige la ley
+        tributaria, que es más largo.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Puedes pedir en cualquier momento acceso a tus datos, su rectificación si están incompletos o
+        equivocados, su supresión, oponerte a su tratamiento, su portabilidad y su bloqueo temporal. También
+        puedes retirar tu consentimiento.
+      </p>
+      <ul>
+        <li><strong>Cómo:</strong> escribe a <a href={`mailto:${CORREO}`}>{CORREO}</a> indicando tu nombre y qué derecho quieres ejercer.</li>
+        <li><strong>Plazo:</strong> respondemos dentro de 30 días corridos.</li>
+        <li><strong>Costo:</strong> es gratis.</li>
+        <li><strong>Si no quedas conforme:</strong> puedes reclamar ante la Agencia de Protección de Datos Personales.</li>
+      </ul>
+
+      <h2>Cómo protegemos tus datos</h2>
+      <ul>
+        <li><strong>Cifrado:</strong> los mensajes de tu consulta se cifran antes de guardarse, y solo el abogado puede leerlos.</li>
+        <li><strong>Conexiones:</strong> todas van cifradas (HTTPS).</li>
+        <li><strong>Acceso:</strong> se limita a quien lo necesita para atenderte, y cada sistema tiene permisos mínimos. Por ejemplo, el formulario público solo puede dejar mensajes; no puede leerlos.</li>
+        <li><strong>Minimización:</strong> guardamos solo parte de tu dirección IP y no pedimos más datos de los necesarios.</li>
+      </ul>
+
+      <h2>Edad</h2>
+      <p>El formulario es para mayores de 18 años.</p>
+
+      <h2>Cambios</h2>
+      <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de vigencia.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .privacidad-vigencia { font-family: var(--sans); font-size: 0.9rem; color: var(--tinta-suave); }
+</style>
