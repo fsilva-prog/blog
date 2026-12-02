@@ -5,7 +5,7 @@ entrega: 8
 parte: "Cuarta parte: La mirada"
 lectura: "6 minutos"
 imagen: "/img/entregas/08-quien-recibe-la-luz.png"
-borrador: true
+borrador: false
 fecha: "2026-12-02"
 ---
 
