@@ -5,9 +5,9 @@
 
 export const RECEPCION_CONTACTO_URL = 'https://consulta.felipesilvalanderos.cl/recepcion/contacto';
 
-// Site key PÚBLICA del widget Cloudflare Turnstile de felipesilvalanderos.cl (no es un secreto). Mientras Felipe no cree
-// el widget, va la clave de prueba de Cloudflare que siempre aprueba: NO publicar con ella.
-export const TURNSTILE_SITEKEY = '1x00000000000000000000AA';
+// Site key PÚBLICA del widget Cloudflare Turnstile de felipesilvalanderos.cl (no es un secreto: va en el HTML). La creó
+// Felipe el 01-12 (Llavero: simplificalo-oficina-recepcion / TURNSTILE_SITE_KEY). Su secreto vive solo en el servidor.
+export const TURNSTILE_SITEKEY = '0x4AAAAAAGb4mVVDob4-SPGc';
 
 export const CONSENTIMIENTO_VERSION = 'contacto-blog-v1';
 // Aprobado por Felipe el 01-12-2026. «Política de privacidad» se enlaza a /privacidad en el formulario.
