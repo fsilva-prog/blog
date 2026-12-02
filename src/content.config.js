@@ -12,6 +12,7 @@ const derecho = defineCollection({
     lectura: z.string().optional(),
     imagen: z.string().optional(),
     borrador: z.boolean().default(false),
+    consulta: z.boolean().default(false), // muestra el recuadro plegable de consulta
   }),
 });
 

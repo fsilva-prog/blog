@@ -4,6 +4,7 @@ bajada: "Si debes patentes, permisos de circulación o derechos de aseo de 2023 
 tema: "Municipalidades · Ley 21.850"
 fecha: "2026-12-01"
 lectura: "4 minutos"
+consulta: true
 borrador: false
 ---
 

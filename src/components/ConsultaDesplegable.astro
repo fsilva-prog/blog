@@ -1,0 +1,94 @@
+---
+// Recuadro plegable con un formulario de consulta, para los artículos que
+// atraen muchas visitas con un caso concreto (por ejemplo, el modelo de carta).
+// Usa el mismo servicio de envío (Web3Forms) que el formulario de /acerca.
+interface Props {
+  origen: string; // título del artículo, para saber desde dónde llegó la consulta
+}
+const { origen } = Astro.props;
+---
+
+<details class="consulta-plegable">
+  <summary>
+    <span class="consulta-titulo">¿Tu caso es más complicado?</span>
+    <span class="consulta-accion">Escríbeme</span>
+  </summary>
+  <div class="consulta-cuerpo">
+    <p>
+      Si tienes un juicio de cobro, deudas muy antiguas o no sabes bien qué
+      pedir, cuéntame tu caso. Las consultas personalizadas son por
+      videollamada y tienen un valor de 1 UF (unos $41.500), que te descuento
+      si después me encargas el trámite. Te respondo con los horarios
+      disponibles.
+    </p>
+    <form class="contacto" data-consulta action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="44e26719-5c4c-4e07-9423-7157436264dd" />
+      <input type="hidden" name="subject" value={`Consulta desde: ${origen}`} />
+      <input type="hidden" name="from_name" value="felipesilvalanderos.cl" />
+      <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" />
+      <label>Nombre <input name="name" type="text" required autocomplete="name" /></label>
+      <label>Correo <input name="email" type="email" required autocomplete="email" /></label>
+      <label>Comuna <input name="comuna" type="text" autocomplete="address-level2" /></label>
+      <label>Tu caso <textarea name="message" rows="5" required></textarea></label>
+      <button type="submit">Enviar consulta</button>
+      <p class="contacto-estado" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</details>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('form[data-consulta]').forEach((f) => {
+      if (f.dataset.listo) return;
+      f.dataset.listo = '1';
+      const estado = f.querySelector('.contacto-estado');
+      f.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const boton = f.querySelector('button');
+        boton.disabled = true;
+        estado.textContent = 'Enviando…';
+        try {
+          const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+          const d = await r.json();
+          if (d.success) { f.reset(); estado.textContent = 'Gracias. Tu consulta llegó y te responderé pronto.'; }
+          else { estado.textContent = 'No se pudo enviar. Inténtalo de nuevo en un momento.'; }
+        } catch (e) {
+          estado.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
+        }
+        boton.disabled = false;
+      });
+    });
+  })();
+</script>
+
+<style>
+  .consulta-plegable {
+    border: 1px solid var(--lacre);
+    border-radius: 6px;
+    margin: 0 0 2rem;
+    background: var(--papel-2);
+  }
+  .consulta-plegable summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    font-family: var(--sans);
+  }
+  .consulta-plegable summary::-webkit-details-marker { display: none; }
+  .consulta-titulo { font-weight: 600; }
+  .consulta-accion {
+    background: var(--lacre);
+    color: var(--papel);
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .consulta-cuerpo { padding: 0 1.1rem 1.1rem; }
+  .consulta-cuerpo .contacto { margin-top: 0.5rem; }
+  .consulta-cuerpo label { display: grid; gap: 0.3rem; }
+</style>

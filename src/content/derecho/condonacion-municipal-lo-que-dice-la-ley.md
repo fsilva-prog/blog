@@ -4,6 +4,7 @@ bajada: "El artículo décimo transitorio permite regularizar patentes, permisos
 tema: "Municipalidades · Ley 21.850"
 fecha: "2026-12-01"
 lectura: "8 minutos"
+consulta: true
 borrador: false
 ---
 
