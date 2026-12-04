@@ -677,3 +677,7 @@ a:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .sello img { transition: none; } }
 .site-header .menu-movil nav { align-items: stretch; text-align: left; white-space: normal; }
 .seccion-luz .menu-movil summary { color: var(--estrella); border-color: rgba(233, 220, 184, 0.3); }
+.contacto .contacto-consentimiento { display: flex; gap: 0.6rem; align-items: flex-start; text-transform: none; letter-spacing: normal; font-size: 0.85rem; line-height: 1.4; }
+.contacto .contacto-consentimiento input { margin-top: 0.2rem; flex: none; }
+.contacto .cf-turnstile { margin-top: 0.8rem; }
+.contacto-ayuda { font-family: var(--sans); font-size: 0.85rem; color: var(--tinta-suave); margin: 0.2rem 0 0 !important; }

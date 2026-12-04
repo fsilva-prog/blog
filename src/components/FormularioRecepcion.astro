@@ -1,0 +1,118 @@
+---
+// Formulario único del blog hacia la recepción de la oficina (consulta.felipesilvalanderos.cl): lo usan /acerca y el
+// recuadro de consulta de los artículos. Mismos campos que acepta la recepción (su esquema es estricto), el mismo
+// consentimiento versionado, la misma ayuda bajo el mensaje y Cloudflare Turnstile. Ningún otro servicio de envío.
+import {
+  AYUDA_MENSAJE,
+  CONSENTIMIENTO_TEXTO,
+  CONSENTIMIENTO_VERSION,
+  RECEPCION_CONTACTO_URL,
+  TURNSTILE_SITEKEY,
+} from '../config/recepcion';
+
+interface Props {
+  /** Prefijo único de los id del formulario en la página. */
+  id: string;
+  boton: string;
+  etiquetaMensaje: string;
+  /** Texto cuando la recepción confirma el envío. */
+  exito: string;
+  /** Título del artículo: va como primera línea del mensaje, para saber desde dónde llegó la consulta. */
+  origen?: string;
+}
+const { id, boton, etiquetaMensaje, exito, origen } = Astro.props;
+
+// El límite de la recepción es para el mensaje completo, incluida la línea del origen.
+const MAX_MENSAJE = 2000;
+const lineaOrigen = origen ? `Desde el artículo «${origen}»:\n\n` : '';
+
+// El texto aprobado termina en «Política de privacidad.»: esas palabras van enlazadas a /privacidad.
+const ENLACE = 'Política de privacidad';
+const [antesDelEnlace, despuesDelEnlace] = CONSENTIMIENTO_TEXTO.split(ENLACE);
+---
+
+<form
+  class="contacto"
+  id={id}
+  action={RECEPCION_CONTACTO_URL}
+  method="POST"
+  data-recepcion
+  data-version={CONSENTIMIENTO_VERSION}
+  data-origen={lineaOrigen}
+  data-exito={exito}
+>
+  <input type="text" name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <label for={`${id}-nombre`}>Nombre</label>
+  <input id={`${id}-nombre`} name="nombre" type="text" required minlength="2" maxlength="120" autocomplete="name" />
+  <label for={`${id}-correo`}>Correo</label>
+  <input id={`${id}-correo`} name="correo" type="email" required maxlength="200" autocomplete="email" />
+  <label for={`${id}-telefono`}>Teléfono (opcional)</label>
+  <input id={`${id}-telefono`} name="telefono" type="tel" maxlength="30" autocomplete="tel" />
+  <label for={`${id}-mensaje`}>{etiquetaMensaje}</label>
+  <textarea
+    id={`${id}-mensaje`}
+    name="mensaje"
+    rows="6"
+    required
+    maxlength={MAX_MENSAJE - lineaOrigen.length}
+    aria-describedby={`${id}-mensaje-ayuda`}
+  ></textarea>
+  <p class="contacto-ayuda" id={`${id}-mensaje-ayuda`}>{AYUDA_MENSAJE}</p>
+  <label class="contacto-consentimiento">
+    <input type="checkbox" name="consentimiento" required />
+    <span>{antesDelEnlace}<a href="/privacidad/">{ENLACE}</a>{despuesDelEnlace}</span>
+  </label>
+  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>
+  <button type="submit">{boton}</button>
+  <p class="contacto-estado" role="status" aria-live="polite"></p>
+</form>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const MENSAJES: Record<number, string> = {
+    403: 'No pudimos verificar que eres una persona. Inténtalo de nuevo.',
+    422: 'Revisa los datos del formulario e inténtalo de nuevo.',
+    429: 'Recibimos varios mensajes seguidos. Inténtalo en unos minutos.',
+  };
+  const texto = (d: FormData, campo: string) => String(d.get(campo) ?? '').trim();
+
+  document.querySelectorAll<HTMLFormElement>('form[data-recepcion]').forEach((f) => {
+    const estado = f.querySelector<HTMLElement>('.contacto-estado')!;
+    const boton = f.querySelector<HTMLButtonElement>('button')!;
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const d = new FormData(f);
+      const cuerpo: Record<string, unknown> = {
+        nombre: texto(d, 'nombre'),
+        correo: texto(d, 'correo'),
+        mensaje: `${f.dataset.origen ?? ''}${texto(d, 'mensaje')}`,
+        consentimiento: d.get('consentimiento') === 'on',
+        consentimientoVersion: f.dataset.version,
+        turnstile: texto(d, 'cf-turnstile-response'),
+      };
+      const telefono = texto(d, 'telefono');
+      if (telefono) cuerpo.telefono = telefono;
+      if (d.get('sitio')) cuerpo.sitio = String(d.get('sitio'));
+      boton.disabled = true;
+      estado.textContent = 'Enviando…';
+      try {
+        const r = await fetch(f.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cuerpo),
+        });
+        estado.textContent =
+          r.status === 200
+            ? (f.dataset.exito ?? '')
+            : (MENSAJES[r.status] ?? 'No se pudo enviar. Inténtalo de nuevo en un momento.');
+        if (r.status === 200) f.reset();
+      } catch {
+        estado.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
+      }
+      (window as { turnstile?: { reset: (el: HTMLElement) => void } }).turnstile?.reset(
+        f.querySelector<HTMLElement>('.cf-turnstile')!,
+      );
+      boton.disabled = false;
+    });
+  });
+</script>
