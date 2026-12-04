@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Articulo from '../../layouts/Articulo.astro';
+import ConsultaDesplegable from '../../components/ConsultaDesplegable.astro';
 import { articulosDerecho } from '../../lib/contenido.js';
 
 export async function getStaticPaths() {
@@ -22,6 +23,7 @@ const { Content } = await render(a);
   borrador={a.data.borrador}
   imagen={a.data.imagen}
 >
+  {a.data.consulta && <ConsultaDesplegable origen={a.data.titulo} />}
   <Content />
   <Fragment slot="pie">
     <p class="muted">

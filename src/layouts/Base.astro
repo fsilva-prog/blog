@@ -5,7 +5,7 @@ import PieSitio from '../components/PieSitio.astro';
 
 // completo: la página maneja sus propios anchos (la portada, con bandas a todo el ancho).
 const { title, description, seccion = '', imagen, lateral = true, completo = false } = Astro.props;
-const imagenAbs = imagen ? new URL(imagen, Astro.site ?? Astro.url).href : undefined;
+const imagenAbs = new URL(imagen ?? '/img/og-portada.png', Astro.site ?? Astro.url).href;
 const nombre = 'Felipe Silva Landeros';
 const fullTitle = title ? `${title} · ${nombre}` : nombre;
 const desc = description || 'Felipe Silva Landeros, abogado. Derecho societario y tributario para pymes y emprendedores, y dos ensayos por entregas: la luz, entre la ciencia y el símbolo, y lo que se pierde al escribir.';
