@@ -1,16 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import {
-  AYUDA_MENSAJE,
-  CONSENTIMIENTO_TEXTO,
-  CONSENTIMIENTO_VERSION,
-  RECEPCION_CONTACTO_URL,
-  TURNSTILE_SITEKEY,
-} from '../config/recepcion';
-
-// El texto aprobado termina en «Política de privacidad.»: esas palabras van enlazadas a /privacidad.
-const ENLACE = 'Política de privacidad';
-const [antesDelEnlace, despuesDelEnlace] = CONSENTIMIENTO_TEXTO.split(ENLACE);
+import FormularioRecepcion from '../components/FormularioRecepcion.astro';
 ---
 
 <Base title="Acerca" description="Quién escribe y por qué." seccion="seccion-papel">
@@ -44,82 +34,12 @@ const [antesDelEnlace, despuesDelEnlace] = CONSENTIMIENTO_TEXTO.split(ENLACE);
         Si algo de lo que escribo te sirve, te inquieta o te parece equivocado, escríbeme.
         Las discrepancias fundadas me sirven más que los acuerdos.
       </p>
-      <form
-        class="contacto"
+      <FormularioRecepcion
         id="contacto"
-        action={RECEPCION_CONTACTO_URL}
-        method="POST"
-        data-version={CONSENTIMIENTO_VERSION}
-      >
-        <input type="text" name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <label for="c-nombre">Nombre</label>
-        <input id="c-nombre" name="nombre" type="text" required minlength="2" maxlength="120" autocomplete="name" />
-        <label for="c-correo">Correo</label>
-        <input id="c-correo" name="correo" type="email" required maxlength="200" autocomplete="email" />
-        <label for="c-telefono">Teléfono (opcional)</label>
-        <input id="c-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" />
-        <label for="c-mensaje">Mensaje</label>
-        <textarea
-          id="c-mensaje"
-          name="mensaje"
-          rows="6"
-          required
-          maxlength="2000"
-          aria-describedby="c-mensaje-ayuda"
-        ></textarea>
-        <p class="contacto-ayuda" id="c-mensaje-ayuda">{AYUDA_MENSAJE}</p>
-        <label class="contacto-consentimiento">
-          <input type="checkbox" name="consentimiento" required />
-          <span>{antesDelEnlace}<a href="/privacidad/">{ENLACE}</a>{despuesDelEnlace}</span>
-        </label>
-        <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>
-        <button type="submit">Enviar mensaje</button>
-        <p class="contacto-estado" id="c-estado" role="status" aria-live="polite"></p>
-      </form>
-      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-      <script is:inline>
-        (() => {
-          const f = document.getElementById('contacto');
-          const estado = document.getElementById('c-estado');
-          const mensajes = {
-            200: 'Gracias. Tu mensaje llegó y te responderé pronto.',
-            403: 'No pudimos verificar que eres una persona. Inténtalo de nuevo.',
-            422: 'Revisa los datos del formulario e inténtalo de nuevo.',
-            429: 'Recibimos varios mensajes seguidos. Inténtalo en unos minutos.',
-          };
-          f.addEventListener('submit', async (ev) => {
-            ev.preventDefault();
-            const boton = f.querySelector('button');
-            const d = new FormData(f);
-            const telefono = String(d.get('telefono') || '').trim();
-            const cuerpo = {
-              nombre: String(d.get('nombre') || '').trim(),
-              correo: String(d.get('correo') || '').trim(),
-              mensaje: String(d.get('mensaje') || '').trim(),
-              consentimiento: d.get('consentimiento') === 'on',
-              consentimientoVersion: f.dataset.version,
-              turnstile: String(d.get('cf-turnstile-response') || ''),
-            };
-            if (telefono) cuerpo.telefono = telefono;
-            if (d.get('sitio')) cuerpo.sitio = String(d.get('sitio'));
-            boton.disabled = true;
-            estado.textContent = 'Enviando…';
-            try {
-              const r = await fetch(f.action, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(cuerpo),
-              });
-              estado.textContent = mensajes[r.status] || 'No se pudo enviar. Inténtalo de nuevo en un momento.';
-              if (r.status === 200) f.reset();
-            } catch (e) {
-              estado.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
-            }
-            if (window.turnstile) window.turnstile.reset();
-            boton.disabled = false;
-          });
-        })();
-      </script>
+        boton="Enviar mensaje"
+        etiquetaMensaje="Mensaje"
+        exito="Gracias. Tu mensaje llegó y te responderé pronto."
+      />
     </div>
   </article>
 </Base>
