@@ -2,6 +2,7 @@
 titulo: "Condonación municipal en la Ley 21.850: lo que dice la norma y dónde están los riesgos"
 bajada: "El artículo décimo transitorio permite regularizar patentes, permisos de circulación y aseo de 2023 a 2025 sin intereses ni multas. Pero el beneficio hay que pedirlo y pagarlo a tiempo, porque si no se cumple se pierde completo, y tanto la prescripción como el nuevo cobro por Tesorería tienen riesgos que conviene conocer antes de presentar la solicitud."
 tema: "Municipalidades · Ley 21.850"
+imagen: "/img/derecho/condonacion-municipal-lo-que-dice-la-ley.png"
 fecha: "2026-12-01"
 lectura: "8 minutos"
 consulta: true

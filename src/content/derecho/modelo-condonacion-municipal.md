@@ -2,6 +2,7 @@
 titulo: "Modelo de carta para pedir la condonación de deudas municipales"
 bajada: "Si debes patentes, permisos de circulación o derechos de aseo de 2023 a 2025, la Ley 21.850 te permite pedir que te condonen todos los intereses y multas. Aquí te dejo el modelo de solicitud, gratis, en Word y en PDF."
 tema: "Municipalidades · Ley 21.850"
+imagen: "/img/derecho/modelo-condonacion-municipal.png"
 fecha: "2026-12-01"
 lectura: "4 minutos"
 consulta: true

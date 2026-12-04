@@ -2,6 +2,7 @@
 titulo: "Cómo pedir la condonación de intereses y multas en la Tesorería, paso a paso"
 bajada: "Si eres persona o tienes una pyme con impuestos o contribuciones atrasados, hasta el 15 de abril de 2027 puedes ponerte al día en la Tesorería con una rebaja de hasta el 100% de los intereses y el 80% de las multas. Te cuento quién puede acogerse y cómo se pide por internet."
 tema: "Tesorería · Ley 21.850"
+imagen: "/img/derecho/condonacion-tesoreria-paso-a-paso.png"
 fecha: "2026-12-03"
 lectura: "7 minutos"
 consulta: true
