@@ -112,6 +112,18 @@ CARRUSELES["carrusel-iusif"] = {
 from ley21850 import L as _L
 CARRUSELES.update(_L)
 
+CARRUSELES["carrusel-anos-anteriores"] = {
+  "tema": "papel", "cabecera": "DEUDAS MUNICIPALES · AÑOS ANTERIORES",
+  "laminas": [
+   (None, "¿Debes el aseo o la patente [[desde antes de 2023]]?", "Esa deuda podría estar prescrita. Pero ojo con cómo la pides."),
+   ("LA CONDONACIÓN", "La nueva ley cubre [[solo 2023, 2024 y 2025]].", "Para esos años puedes pedir que te condonen los intereses y multas y pagar solo el capital."),
+   ("LO ANTERIOR", "Lo más antiguo [[no se condona]]: podría estar prescrito.", "Si está prescrito, la municipalidad ya no te lo puede cobrar, pero hay que alegarlo."),
+   ("CUÁNTO TIEMPO", "No hay un plazo único: [[tres o cinco años]].", "En patentes y permisos de circulación se han aplicado tres años. En el aseo, la Corte Suprema dejó firme un fallo que aplicó cinco."),
+   ("EL ERROR", "No metas esos años [[en la carta de condonación]].", "Si pides plazo o pagas por una deuda ya prescrita, puedes terminar reconociéndola, y perder la prescripción."),
+   ("LO CORRECTO", "La carta, [[solo con 2023 a 2025]]. Lo antiguo, aparte.", "La prescripción se revisa año por año y se pide en un escrito separado."),
+   (None, "Si tienes años antiguos, [[escríbeme por mensaje privado]].", "Guarda este carrusel y compártelo con quien esté en la misma."),
+  ]}
+
 CARRUSELES["carrusel-contribuciones-65"] = {
   "tema": "papel", "cabecera": "CONTRIBUCIONES · MAYORES DE 65",
   "laminas": [
