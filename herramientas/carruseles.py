@@ -111,3 +111,15 @@ CARRUSELES["carrusel-iusif"] = {
 
 from ley21850 import L as _L
 CARRUSELES.update(_L)
+
+CARRUSELES["carrusel-contribuciones-65"] = {
+  "tema": "papel", "cabecera": "CONTRIBUCIONES · MAYORES DE 65",
+  "laminas": [
+   (None, "Tus papás pueden dejar de pagar [[las contribuciones de su casa]].", "Desde enero de 2027, si tienen 65 años o más y hacen un trámite antes del 31 de diciembre."),
+   ("QUIÉNES", "Personas de [[65 años o más]], dueñas de la casa en que viven.", "Es para la vivienda principal, donde viven de verdad. Si la casa tiene varios dueños, revisen los requisitos antes de declarar."),
+   ("NO ES AUTOMÁTICO", "Hay que presentar una [[declaración jurada]] en el SII.", "Si se presenta hasta el 31 de diciembre, la exención rige desde enero de 2027. Si es después, recién desde 2028."),
+   ("PASO A PASO", "sii.cl, Servicios online, [[Avalúos y contribuciones]].", "Ahí se elige «Declaración jurada vivienda principal» y se entra con la ClaveÚnica o la clave tributaria."),
+   ("REQUISITO", "Hay que estar [[al día]] en contribuciones y aseo.", "Si deben el aseo, primero hay que regularizarlo. El modelo de carta para pedir la condonación está en el enlace de mi perfil."),
+   ("OJO", "El trámite es [[gratis]].", "Se hace directo con el SII. Si alguien les quiere cobrar por hacerlo, desconfíen: ya hay intentos de estafa con este beneficio."),
+   (None, "[[Mándaselo a tus papás]] y guarda este carrusel.", "Quedan pocos días. Los requisitos completos están en mi blog, en el enlace de mi perfil."),
+  ]}
