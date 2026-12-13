@@ -5,7 +5,7 @@ entrega: 2
 fecha: "2026-12-13"
 lectura: "7 minutos"
 imagen: "/img/escritura/02-invento-o-transformacion.png"
-borrador: true
+borrador: false
 ---
 Al cerrar la entrega anterior quedé con una pregunta pendiente: si la escritura es un invento, como la rueda o la imprenta, o si es algo más profundo, una forma en que la mente humana se transformó a sí misma. Le he dado varias vueltas y no he logrado quedarme con una sola respuesta, así que voy a contar por qué creo que las dos tienen algo de cierto.
 
