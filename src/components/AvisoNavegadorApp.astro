@@ -1,0 +1,39 @@
+---
+// Aviso para quien abre el sitio dentro de Instagram, Facebook o TikTok:
+// esos navegadores internos no descargan archivos Word ni PDF.
+---
+<div id="aviso-app" class="aviso-app" hidden>
+  <p><strong>¿Abriste esta página desde Instagram, Facebook o TikTok?</strong> Esas aplicaciones no dejan descargar archivos. Para bajar la carta, ábrela en tu navegador:</p>
+  <p id="aviso-app-ios" hidden>Toca los <strong>tres puntos</strong> (arriba a la derecha) y elige <strong>«Abrir en el navegador externo»</strong> o <strong>«Abrir en Safari»</strong>.</p>
+  <p id="aviso-app-android" hidden><a id="aviso-app-chrome" class="aviso-app-boton" href="#">Abrir en Chrome</a> o toca los tres puntos y elige «Abrir en el navegador».</p>
+  <p><button type="button" id="aviso-app-copiar" class="aviso-app-boton">Copiar el enlace</button> <span id="aviso-app-ok" hidden>Copiado. Pégalo en Safari o Chrome.</span></p>
+</div>
+<style>
+  .aviso-app { background:#fff4e5; border:1px solid #e0b27a; border-radius:8px; padding:.9rem 1rem; margin:1rem 0 1.5rem; font-size:.95rem; line-height:1.45; }
+  .aviso-app p { margin:.35rem 0; }
+  .aviso-app-boton { display:inline-block; background:#1f1f1f; color:#fff; border:0; border-radius:6px; padding:.45rem .8rem; font:inherit; text-decoration:none; cursor:pointer; }
+</style>
+<script is:inline>
+(function(){
+  try {
+    if (!document.querySelector('a[href^="/descargas/"]')) return;
+    var ua = navigator.userAgent || '';
+    if (!/Instagram|FBAN|FBAV|FB_IAB|BytedanceWebview|musical_ly|TikTok|Line\//i.test(ua)) return;
+    var caja = document.getElementById('aviso-app');
+    var android = /Android/i.test(ua);
+    document.getElementById(android ? 'aviso-app-android' : 'aviso-app-ios').hidden = false;
+    if (android) {
+      document.getElementById('aviso-app-chrome').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    }
+    document.getElementById('aviso-app-copiar').addEventListener('click', function(){
+      var ok = function(){ document.getElementById('aviso-app-ok').hidden = false; };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(ok, function(){ prompt('Copia este enlace:', location.href); });
+      else prompt('Copia este enlace:', location.href);
+    });
+    var primera = document.querySelector('a[href^="/descargas/"]');
+    var bloque = primera.closest('p') || primera;
+    bloque.parentNode.insertBefore(caja, bloque);
+    caja.hidden = false;
+  } catch (e) {}
+})();
+</script>

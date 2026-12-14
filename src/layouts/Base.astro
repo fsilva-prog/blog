@@ -1,4 +1,5 @@
 ---
+import AvisoNavegadorApp from '../components/AvisoNavegadorApp.astro';
 import '../styles/fuentes.css';
 import '../styles/global.css';
 import PieSitio from '../components/PieSitio.astro';
@@ -83,6 +84,7 @@ const activo = (...ps) => (ps.some((p) => ruta.startsWith(p)) ? 'activo' : '');
 
     <PieSitio />
     <!-- Cloudflare Web Analytics: estadísticas privadas, sin cookies -->
+    <AvisoNavegadorApp />
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "eaa881d092354d3787e3d39377242d88"}'></script>
   </body>
 </html>
