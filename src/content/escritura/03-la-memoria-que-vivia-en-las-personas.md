@@ -5,7 +5,7 @@ entrega: 3
 fecha: "2026-12-27"
 lectura: "7 minutos"
 imagen: "/img/escritura/03-la-memoria-que-vivia-en-las-personas.png"
-borrador: true
+borrador: false
 ---
 
 En la entrega anterior quedé en deuda con una pregunta: cómo hacían los pueblos sin letras para guardar lo que no podían permitirse olvidar. Cuando uno se lo pregunta por primera vez, la respuesta parece obvia: lo recordaban. Pero basta pensarlo un poco para darse cuenta de que no es tan simple. Yo no sería capaz de repetir de memoria ni un título completo del Código Civil, y eso que lo tengo a mano todos los días. Esos pueblos guardaban en la memoria su historia, sus linajes, sus leyes y sus rezos, y no tenían ningún papel al que volver si algo se les olvidaba.
